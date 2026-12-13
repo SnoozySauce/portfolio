@@ -1,0 +1,458 @@
+@import url('https://fonts.googleapis.com/css2?family=Alata&family=Huninn&display=swap');
+
+/* =============================== GLOBAL STYLES =============================== */
+:root {
+    --light: #f7fdfb;
+    --dark: #19324a;
+    --first: #9f78fa;
+    --second: #affc67;
+    --firstfont: #F5BDF2;
+    --secondfont:#19324a;
+    --secondlink:#3c7209;
+    --secondlinkhover:#f7fdfb;
+    --color6: #e0d9ff;
+    --color7: #c6c4fa;
+}
+
+.alata-regular {
+    font-family: "Alata", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+}
+
+.huninn-regular {
+    font-family: "Huninn", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+}
+
+/* =============================== P - ALL SITE PAGES =========================== */
+#p-index, #p-resume, #p-othersamples, #p-webappsamples {
+    display:flex;
+    flex-direction:column;
+    min-height: 100vh;
+    padding: 0;
+    margin: 0;
+    font-family: Huninn;
+    background: var(--light);
+    color: var(--dark);
+
+    main {
+        display: flex;
+        flex: 1;
+        padding: 0.5rem;
+        flex-direction: row;
+    }
+
+    /* ------------------------- g - header, nav ---------------------- */
+    #g-topbar {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        box-sizing: border-box;
+        width: 100%;
+        padding: 1rem;
+        margin: 0;
+        row-gap: 0.5rem;
+        font-size: 1rem;
+        font-weight: bold;
+        background: var(--first);
+        color: var(--firstfont);
+    }
+
+    .g-topbartitle {
+        flex-grow: 1;
+        align-self: center;
+        flex-shrink: 2;
+        padding: 20px;
+        margin: 0;
+        text-align: center;
+        color: var(--firstfont);
+    }
+
+    #g-topbar nav {
+        display: flex;
+        align-content: stretch;
+        justify-content: center;
+        flex-grow: 1;
+        flex-shrink: 4;
+        gap: 1rem;
+    }
+
+/* ------------------------- g - nav ---------------------- */
+    .g-nav-link, .g-home-link, .g-nav-dropdown_button {
+        flex: 1 1 0;
+        height: auto;
+        min-width: 180px;
+        padding: 0.75rem;
+        box-sizing: border-box;
+        border: 2px solid var(--second);
+        border-radius: 8px;
+        cursor: pointer;
+        text-align: center;
+        align-items: center;
+        align-self: center;
+        color: var(--dark);
+        background-color: var(--second);
+        text-decoration: none;
+    }
+
+    /* this is what makes the links in the dropdown look like buttons */
+    .g-nav-dropdown_link {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 0.75rem;
+        box-sizing: border-box;
+        border: 2px solid var(--second);
+        border-radius: 8px;
+        background: var(--second);
+        color: var(--dark);
+        text-decoration: none;
+    }
+
+    .g-home-link {
+        display: flex;
+        flex: 0 0 48px;
+        align-items: center;
+        justify-content: center;
+        width: 48px;
+        height: 48px;
+        min-width: 48px;
+        padding: 0;
+    }
+
+    /* oh, my god, I don't like gps. */
+    .g-nav-link:hover,
+    .g-home-link:hover,
+    .g-nav-dropdown_button:hover,
+    .g-nav-dropdown_link:hover,
+    .g-nav-dropdown_link:focus-visible {
+        background: var(--light);
+    }
+
+    /* this makes the menu actually show up by the button */
+    #g-nav-dropdown {
+        display: none;
+        flex-direction: column;
+        min-width: 100%;
+    }
+
+    /* this is like the background of the menu, and how the text shows up */
+    .g-nav-dropdown_menu {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        padding: 0.4rem;
+        margin: 0;
+        box-sizing: border-box;
+        list-style: none;
+        border: 2px solid var(--second);
+        background: var(--light);
+    }
+    /* this is confusing, ugh */
+    #g-nav-dropdown[open] > .g-nav-dropdown_button {
+        min-width: 100%;
+        border-radius: 8px 8px 0 0;
+    }
+
+    /* -------------------------------- s - sidebar ----------------------------- */
+    #s-sidebar {
+        /* DISPLAY RULES */
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        flex: 0 1 34%;
+        /* DIMENSIONS */
+        min-width: 2px;
+        max-width: 380px;
+        margin-right: 10px;
+        padding: 1rem;
+        /* PRETTY */
+        border-radius: 8px;
+        font-weight: bold;
+        background: var(--second);
+        & img {
+        max-width: 100%;
+        padding:1rem 0;
+        height: auto; 
+        }
+    }
+
+    .s-sidebartitle {
+        flex-wrap: nowrap;
+        font-size: 2rem;
+    }
+
+    .s-sidebaritem {
+        min-width: 33%;
+        padding: 20px 0;
+        color: var(--secondfont);
+    }
+
+    .s-sidebar-link {
+        color: var(--secondlink);
+    }
+
+    .s-sidebar-link:hover {
+        color:var(--secondlinkhover);
+    }
+
+
+    /* ------------------------------ s - main content ------------------------- */
+    #s-content {
+        display: flex;
+        flex: 1 1 0;
+        flex-direction: column;
+        min-width: 60%;
+        font-weight: bold;
+    }
+
+    .s-content-title {
+        padding: 1rem;
+        border-radius: 8px;
+        background-color: var(--dark);
+        color: var(--light);
+        font-size: 2rem;
+    }
+
+    .s-content-subtitle {
+        padding: 1rem;
+        border-radius: 8px;
+        background-color: var(--first);
+        color: var(--firstfont);
+        font-size: 2rem;
+    }
+
+    .s-content-minifooter {
+        padding: 1rem;
+        border-radius: 8px;
+        background-color: var(--dark);
+        color: var(--light);
+        font-size: 1rem;
+        margin-top:auto;
+    }
+
+    .s-content-chunk {
+        min-width: 0;
+        /* no padding to the right so the text and image can hug real nice */
+        padding: 1rem 0 1rem 1rem;
+    }
+
+    .s-content-chunk em {
+        color: lightslategray;
+    }
+
+    .s-content-row {
+        /* this is how we get the text and image to fit nicely */
+        display: flex;
+        gap: 1rem;
+    }
+
+    /* this is all just for the tech stack thing */
+    /* have to specify this HERE or else every content chunk has an unnecessary amount of space :/ */
+    .s-content-row .s-content-chunk {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+    }
+
+    .s-content-row .s-content-chunk p {
+        margin: 0;
+    }
+
+    .s-content-row .s-content-chunk em {
+        margin-top: auto;
+    }
+    /* ok, wasn't that bad */
+
+    .s-content-img {
+        display: flex;
+        flex: 0 1 40%;
+        min-width: 0;
+        max-width: 400px;
+        padding: 1rem 1rem 1rem 0;
+    }
+
+    .s-content-img img {
+        width: 100%;
+        height: auto;
+        align-self: center;
+        border: 6px solid var(--second);
+        border-radius: 16px;
+    }
+
+    .s-content-img-blurred img {
+        filter: blur(5px);
+        transition: filter 0.2s ease;
+    }
+
+    .s-content-img-blurred:hover img {
+        filter: none;
+    }
+
+    /* -------------------------------- s - tables ------------------------------ */
+    /* this is so much, ugh, why did i put a table in my resume */
+    table {
+        border-collapse: collapse;
+        border-color: var(--first);
+    }
+
+    th,
+    td {
+        padding: 14px 16px;
+        text-align: left;
+    }
+
+    thead th {
+        background: var(--first);
+        color: var(--light);
+    }
+
+    tbody td {
+        background: var(--color6);
+    }
+
+    tbody tr:nth-child(even) td {
+        background: var(--color7);
+    }
+
+    th:first-of-type {
+        border-top-left-radius: 8px;
+    }
+
+    th:last-of-type {
+        border-top-right-radius: 8px;
+    }
+
+    tr:last-of-type td:first-of-type {
+        border-bottom-left-radius: 8px;
+    }
+
+    tr:last-of-type td:last-of-type {
+        border-bottom-right-radius: 8px;
+    }
+
+    /* -------------------------------- G - FOOTER ------------------------------ */
+    #g-bottombar {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        margin: 0;
+        background: var(--first);
+        color: var(--firstfont);
+        font-size: 1rem;
+        font-weight: bold;
+        padding:0 1rem;
+    }
+
+    .s-bottombartitle {
+        order: 1;
+        align-self: center;
+        flex-grow: 1;
+        text-align: center;
+        color: var(--firstfont);
+    }
+
+    #g-bottombar > a {
+        order: 2;
+        align-self: flex-end;
+    }
+
+    /* ------------------------------ MOBILE LAYOUT ---------------------------- */
+    @media screen and (max-width: 700px) {
+        main {
+            flex-direction: column;
+            padding: 1rem;
+        }
+
+        /* this will make the dropdown button appear below the title */
+        #g-topbar {
+            flex-direction: column;
+            flex-wrap: nowrap;
+        }
+
+        /* this makes the 3 buttons disappear so our dropdown can show up */
+        :is(.g-nav-link, .g-home-link) {
+            display: none;
+        }
+
+        /* hello, dropdown. */
+        #g-nav-dropdown {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .g-nav-dropdown_menu {
+            position: static;
+            border-radius: 0 0 8px 8px;
+        }
+
+        #g-nav-dropdown > .g-nav-dropdown_button {
+            align-self: stretch;
+        }
+
+        #s-sidebar {
+            flex: 0 0 auto;
+            max-width: 100%;
+            min-height: auto;
+            margin: 10px 0 0;
+            order: 1;
+            & img {
+                width:50%;
+            }
+        }
+
+        .s-content-row {
+            flex-direction: column;
+        }
+
+        .s-content-chunk {
+            padding-right: 1rem;
+        }
+
+        .s-content-img {
+            flex: 0 0 auto;
+            width: 100%;
+            max-width: 100%;
+            align-self: center;
+            box-sizing: border-box;
+            padding: 1rem;
+            
+        }
+
+        /* this here will combine the two rows of bullet points into one */
+        .s-interests-row {
+            gap: 0;
+        }
+        .s-interests:first-of-type {
+            padding-bottom: 0;
+            & ul {
+                margin-bottom: 0;
+            }
+        }
+        .s-interests:last-of-type {
+            padding-top: 0;
+            & ul {
+                margin-top: 0;
+            }
+        }
+
+    }
+}
+
+/* ================================ P - RESUME PAGE ============================= */
+#p-resume {
+    .s-resume-link {
+        font-weight: bold;
+        color: var(--first);
+        text-decoration-color: var(--second);
+    }
+
+    .s-resume-link:hover,
+    .s-resume-link:focus-visible {
+        color: var(--color7);
+    }
+}
