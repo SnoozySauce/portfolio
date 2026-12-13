@@ -189,6 +189,9 @@
         min-width: 33%;
         padding: 20px 0;
         color: var(--secondfont);
+        & img {
+            width:100%;
+        }
     }
 
     .s-sidebar-link {
