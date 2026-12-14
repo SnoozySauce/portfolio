@@ -303,8 +303,9 @@
         margin: 0;
     }
 
-    .s-content-row .s-content-chunk em {
-        margin-top: 1rem;
+    .s-content-row .s-content-chunk > em:last-child {
+        margin-top: auto;
+        padding-top:1rem;
     }
     /* ok, wasn't that bad */
 
