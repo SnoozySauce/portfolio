@@ -1,6 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Alata&family=Huninn&display=swap');
 
 /* =============================== GLOBAL STYLES =============================== */
+
 :root {
     --light: #f7fdfb;
     --dark: #19324a;
@@ -27,6 +28,7 @@
 }
 
 /* =============================== P - ALL SITE PAGES =========================== */
+
 #p-index, #p-resume, #p-othersamples, #p-webappsamples {
     display:flex;
     flex-direction:column;
@@ -48,7 +50,9 @@
 /* ============================ G - GLOBAL COMPONENTS ============================ */
 
 #p-index, #p-resume, #p-othersamples, #p-webappsamples {
-    /* ============================ g - header ================================= */
+
+    /* ============================ G - header ================================= */
+
     #g-topbar {
         display: flex;
         flex-wrap: wrap;
@@ -84,6 +88,7 @@
     }
 
 /* ============================= G - nav ============================ */
+
     .g-nav-link, .g-home-link, .g-nav-dropdown_button {
         flex: 1 1 0;
         height: auto;
@@ -190,10 +195,12 @@
 
 }
 
-/* ============================ S - SECTION COMPONENTS =========================== */
+/* ============================ S - SECTION STUFF =========================== */
 
 #p-index, #p-resume, #p-othersamples, #p-webappsamples {
+
     /* ============================ S - sidebar =============================== */
+    
     #s-sidebar {
         /* DISPLAY RULES */
         display: flex;
@@ -240,6 +247,7 @@
 
 
     /* ======================== S - main content ======================= */
+
     #s-content {
         display: flex;
         flex: 1 1 0;
@@ -290,8 +298,8 @@
     }
 
     /* this is all just for the tech stack thing */
-    /* have to specify this HERE or else every content chunk has an unnecessary amount of space :/ */
     .s-content-row .s-content-chunk {
+        /* this makes the images all big with the grey at the bottom */
         display: flex;
         flex: 1;
         flex-direction: column;
@@ -302,7 +310,7 @@
     }
 
     .s-content-row .s-content-chunk em {
-        margin-top: auto;
+        margin-top: 1rem;
     }
     /* ok, wasn't that bad */
 
@@ -318,12 +326,13 @@
         width: 100%;
         height: auto;
         align-self: center;
-        border: 6px solid var(--second);
-        border-radius: 16px;
+        border: 0.33rem solid var(--second);
+        border-radius: 1rem;
     }
 
     .s-content-img-blurred img {
-        filter: blur(5px);
+        /* mr internet helped me figure this out */
+        filter: blur(0.25rem);
         transition: filter 0.2s ease;
     }
 
@@ -331,7 +340,7 @@
         filter: none;
     }
 
-    /* =========================== s - tables =============================== */
+    /* =========================== S - tables =============================== */
     /* this is so much, ugh, why did i put a table in my resume */
     table {
         border-collapse: collapse;
@@ -375,7 +384,7 @@
 
 }
 
-/* ================================ P - RESUME PAGE ============================= */
+/* ================================ P - resume page ============================= */
 
 #p-resume {
     .s-resume-link {
