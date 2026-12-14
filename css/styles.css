@@ -36,15 +36,19 @@
     font-family: Huninn;
     background: var(--light);
     color: var(--dark);
-
-    main {
+        & main {
         display: flex;
         flex: 1;
         padding: 0.5rem;
         flex-direction: row;
     }
+}
 
-    /* ------------------------- g - header, nav ---------------------- */
+
+/* ============================ G - GLOBAL COMPONENTS ============================ */
+
+#p-index, #p-resume, #p-othersamples, #p-webappsamples {
+    /* ============================ g - header ================================= */
     #g-topbar {
         display: flex;
         flex-wrap: wrap;
@@ -79,11 +83,11 @@
         gap: 1rem;
     }
 
-/* ------------------------- g - nav ---------------------- */
+/* ============================= G - nav ============================ */
     .g-nav-link, .g-home-link, .g-nav-dropdown_button {
         flex: 1 1 0;
         height: auto;
-        min-width: 180px;
+        min-width: 200px;
         padding: 0.75rem;
         box-sizing: border-box;
         border: 2px solid var(--second);
@@ -157,7 +161,39 @@
         border-radius: 8px 8px 0 0;
     }
 
-    /* -------------------------------- s - sidebar ----------------------------- */
+    /* ============================ G - footer ============================ */
+
+    #g-bottombar {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        margin: 0;
+        background: var(--first);
+        color: var(--firstfont);
+        font-size: 1rem;
+        font-weight: bold;
+        padding:0 1rem;
+    }
+
+    .s-bottombartitle {
+        order: 1;
+        align-self: center;
+        flex-grow: 1;
+        text-align: center;
+        color: var(--firstfont);
+    }
+
+    #g-bottombar > a {
+        order: 2;
+        align-self: flex-end;
+    }
+
+}
+
+/* ============================ S - SECTION COMPONENTS =========================== */
+
+#p-index, #p-resume, #p-othersamples, #p-webappsamples {
+    /* ============================ S - sidebar =============================== */
     #s-sidebar {
         /* DISPLAY RULES */
         display: flex;
@@ -174,9 +210,9 @@
         font-weight: bold;
         background: var(--second);
         & img {
-        max-width: 100%;
-        padding:1rem 0;
-        height: auto; 
+            max-width: 100%;
+            padding:1rem 0;
+            height: auto; 
         }
     }
 
@@ -203,7 +239,7 @@
     }
 
 
-    /* ------------------------------ s - main content ------------------------- */
+    /* ======================== S - main content ======================= */
     #s-content {
         display: flex;
         flex: 1 1 0;
@@ -295,75 +331,68 @@
         filter: none;
     }
 
-    /* -------------------------------- s - tables ------------------------------ */
+    /* =========================== s - tables =============================== */
     /* this is so much, ugh, why did i put a table in my resume */
     table {
         border-collapse: collapse;
         border-color: var(--first);
+
+        & th,
+        & td {
+            padding: 14px 16px;
+            text-align: left;
+        }
+
+        & thead th {
+            background: var(--first);
+            color: var(--light);
+        }
+
+        & tbody td {
+            background: var(--color6);
+        }
+
+        & tbody tr:nth-child(even) td {
+            background: var(--color7);
+        }
+
+        & th:first-of-type {
+            border-top-left-radius: 8px;
+        }
+
+        & th:last-of-type {
+            border-top-right-radius: 8px;
+        }
+
+        & tr:last-of-type td:first-of-type {
+            border-bottom-left-radius: 8px;
+        }
+
+        & tr:last-of-type td:last-of-type {
+            border-bottom-right-radius: 8px;
+        }
     }
 
-    th,
-    td {
-        padding: 14px 16px;
-        text-align: left;
-    }
+}
 
-    thead th {
-        background: var(--first);
-        color: var(--light);
-    }
+/* ================================ P - RESUME PAGE ============================= */
 
-    tbody td {
-        background: var(--color6);
-    }
-
-    tbody tr:nth-child(even) td {
-        background: var(--color7);
-    }
-
-    th:first-of-type {
-        border-top-left-radius: 8px;
-    }
-
-    th:last-of-type {
-        border-top-right-radius: 8px;
-    }
-
-    tr:last-of-type td:first-of-type {
-        border-bottom-left-radius: 8px;
-    }
-
-    tr:last-of-type td:last-of-type {
-        border-bottom-right-radius: 8px;
-    }
-
-    /* -------------------------------- G - FOOTER ------------------------------ */
-    #g-bottombar {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: flex-end;
-        margin: 0;
-        background: var(--first);
-        color: var(--firstfont);
-        font-size: 1rem;
+#p-resume {
+    .s-resume-link {
         font-weight: bold;
-        padding:0 1rem;
+        color: var(--first);
+        text-decoration-color: var(--second);
     }
 
-    .s-bottombartitle {
-        order: 1;
-        align-self: center;
-        flex-grow: 1;
-        text-align: center;
-        color: var(--firstfont);
+    .s-resume-link:hover,
+    .s-resume-link:focus-visible {
+        color: var(--color7);
     }
+}
 
-    #g-bottombar > a {
-        order: 2;
-        align-self: flex-end;
-    }
+/* ============================= MOBILE LAYOUT ================================ */
 
-    /* ------------------------------ MOBILE LAYOUT ---------------------------- */
+:is(#p-index, #p-resume, #p-othersamples, #p-webappsamples) {
     @media screen and (max-width: 700px) {
         main {
             flex-direction: column;
@@ -442,20 +471,5 @@
                 margin-top: 0;
             }
         }
-
-    }
-}
-
-/* ================================ P - RESUME PAGE ============================= */
-#p-resume {
-    .s-resume-link {
-        font-weight: bold;
-        color: var(--first);
-        text-decoration-color: var(--second);
-    }
-
-    .s-resume-link:hover,
-    .s-resume-link:focus-visible {
-        color: var(--color7);
     }
 }
