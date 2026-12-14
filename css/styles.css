@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Alata&family=Huninn&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Huninn&display=swap');
 
 /* =============================== GLOBAL STYLES =============================== */
 
@@ -13,12 +13,6 @@
     --secondlinkhover:#f7fdfb;
     --color6: #e0d9ff;
     --color7: #c6c4fa;
-}
-
-.alata-regular {
-    font-family: "Alata", sans-serif;
-    font-weight: 400;
-    font-style: normal;
 }
 
 .huninn-regular {
@@ -340,16 +334,40 @@
         filter: none;
     }
 
+    
+    
+}
+
+/* ================================ P - resume page ============================= */
+
+#p-resume {
+    .s-resume-link {
+        font-weight: bold;
+        color: var(--first);
+        text-decoration-color: var(--second);
+    }
+    
+    .s-resume-link:hover,
+    .s-resume-link:focus-visible {
+        color: var(--color7);
+    }
     /* =========================== S - tables =============================== */
     /* this is so much, ugh, why did i put a table in my resume */
     table {
         border-collapse: collapse;
         border-color: var(--first);
+        width:100%;
+        max-width: 100%;
+        table-layout: fixed;
+        padding:1rem;
+
+
 
         & th,
         & td {
-            padding: 14px 16px;
+            padding: 1rem;
             text-align: left;
+            overflow-wrap:anywhere;
         }
 
         & thead th {
@@ -380,22 +398,6 @@
         & tr:last-of-type td:last-of-type {
             border-bottom-right-radius: 8px;
         }
-    }
-
-}
-
-/* ================================ P - resume page ============================= */
-
-#p-resume {
-    .s-resume-link {
-        font-weight: bold;
-        color: var(--first);
-        text-decoration-color: var(--second);
-    }
-
-    .s-resume-link:hover,
-    .s-resume-link:focus-visible {
-        color: var(--color7);
     }
 }
 
