@@ -404,7 +404,7 @@
 
 /* ============================= MOBILE LAYOUT ================================ */
 
-:is(#p-index, #p-resume, #p-othersamples, #p-webappsamples) {
+#p-index, #p-resume, #p-othersamples, #p-webappsamples {
     @media screen and (max-width: 700px) {
         main {
             flex-direction: column;
